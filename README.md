@@ -1,7 +1,9 @@
 # Shanghai Gas for Home Assistant（上海燃气）
 
 <p align="center">
-  <img src="custom_components/sh_gas/brand/icon.png" alt="Shanghai Gas" width="128" />
+  <img src="custom_components/sh_gas/brand/icon@2x.png" alt="Shanghai Gas" width="112" height="112" />
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/home-assistant-logo.png" alt="Home Assistant" width="112" height="112" />
 </p>
 
 上海燃气（支持浦东 `PD`、大众 `DZ` 等各营业所，登录后自动识别 `companyCode`）Home Assistant 自定义集成，支持自动识别图形验证码登录、可配置小时级定时刷新与初始化自动拉取。
