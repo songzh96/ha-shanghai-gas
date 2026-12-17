@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "上海燃气",
+        "description": "输入上海燃气账号密码和外部 OCR API 地址。初始化时会自动拉取一次最新账单与抄表数据，后续按设定的小时数定时更新。",
+        "data": {
+          "customer_id": "户号",
+          "mobile": "手机号",
+          "password": "密码",
+          "ocr_api_url": "OCR API 地址",
+          "company_code": "燃气公司代码（默认 DZ，登录后自动识别）",
+          "scan_interval_hours": "数据更新间隔（小时）"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新登录上海燃气",
+        "description": "当前登录已失效，请输入上海燃气账号密码和 OCR API 地址重新登录。",
+        "data": {
+          "mobile": "手机号",
+          "password": "密码",
+          "ocr_api_url": "OCR API 地址",
+          "company_code": "燃气公司代码"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接到上海燃气服务",
+      "cannot_connect_ocr": "无法连接到 OCR API，请检查地址是否能从 Home Assistant 访问",
+      "invalid_auth": "认证失败，请检查手机号、密码、户号和 companyCode",
+      "invalid_captcha": "验证码校验失败，请检查 OCR API 识别结果是否正确",
+      "ocr_failed": "OCR API 未返回有效验证码，请检查 OCR API 响应格式",
+      "unknown": "未知错误"
+    },
+    "abort": {
+      "already_configured": "该户号已经配置",
+      "reauth_successful": "重新认证成功"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "上海燃气配置选项",
+        "description": "调整定时拉取间隔（小时）或 OCR API 地址；保存后会立即重新拉取一次数据。",
+        "data": {
+          "scan_interval_hours": "数据更新间隔（小时）",
+          "ocr_api_url": "OCR API 地址"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect_ocr": "OCR API 地址必须以 http:// 或 https:// 开头"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "latest_consumption": {
+        "name": "本次用气量"
+      },
+      "year_consumption": {
+        "name": "年度累计用气量"
+      },
+      "current_reading": {
+        "name": "本次抄表读数"
+      },
+      "latest_amount": {
+        "name": "最近账单金额"
+      },
+      "balance": {
+        "name": "余额"
+      },
+      "pending_amount": {
+        "name": "待缴金额"
+      },
+      "insurance_bill_amount": {
+        "name": "燃气保险账单"
+      },
+      "insurance_payment_status": {
+        "name": "保险账单状态"
+      },
+      "latest_period": {
+        "name": "最近账期"
+      },
+      "next_read_date": {
+        "name": "下次抄表日期"
+      }
+    },
+    "button": {
+      "refresh_now": {
+        "name": "立即刷新数据"
+      }
+    }
+  }
+}

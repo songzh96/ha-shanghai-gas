@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Shanghai Gas",
+        "description": "Enter your Shanghai Gas credentials and OCR API URL. Fresh data is fetched immediately on initialization and then polled at your chosen hourly interval.",
+        "data": {
+          "customer_id": "Customer ID",
+          "mobile": "Mobile",
+          "password": "Password",
+          "ocr_api_url": "OCR API URL",
+          "company_code": "Company Code (auto-detected on login)",
+          "scan_interval_hours": "Refresh interval (hours)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in to Shanghai Gas again",
+        "description": "The current login has expired. Enter your Shanghai Gas credentials and OCR API URL to log in again.",
+        "data": {
+          "mobile": "Mobile",
+          "password": "Password",
+          "ocr_api_url": "OCR API URL",
+          "company_code": "Company Code"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to Shanghai Gas",
+      "cannot_connect_ocr": "Cannot connect to the OCR API. Check that Home Assistant can reach the URL",
+      "invalid_auth": "Authentication failed. Check mobile, password, customer id, and companyCode",
+      "invalid_captcha": "Captcha verification failed. Check whether the OCR API result is correct",
+      "ocr_failed": "OCR API did not return a valid captcha code. Check the OCR API response format",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This customer id is already configured",
+      "reauth_successful": "Reauthentication successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Shanghai Gas Options",
+        "description": "Adjust polling interval (hours) or OCR API URL. Saving reloads the integration and refreshes data immediately.",
+        "data": {
+          "scan_interval_hours": "Refresh interval (hours)",
+          "ocr_api_url": "OCR API URL"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect_ocr": "OCR API URL must start with http:// or https://"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "latest_consumption": {
+        "name": "Latest gas consumption"
+      },
+      "year_consumption": {
+        "name": "Annual gas consumption"
+      },
+      "current_reading": {
+        "name": "Current meter reading"
+      },
+      "latest_amount": {
+        "name": "Latest bill amount"
+      },
+      "balance": {
+        "name": "Balance"
+      },
+      "pending_amount": {
+        "name": "Pending amount"
+      },
+      "insurance_bill_amount": {
+        "name": "Gas insurance bill"
+      },
+      "insurance_payment_status": {
+        "name": "Insurance bill status"
+      },
+      "latest_period": {
+        "name": "Latest period"
+      },
+      "next_read_date": {
+        "name": "Next read date"
+      }
+    },
+    "button": {
+      "refresh_now": {
+        "name": "Refresh now"
+      }
+    }
+  }
+}
